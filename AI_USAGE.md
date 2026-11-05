@@ -17,3 +17,9 @@ None
 - What I asked for: Fixing the CSS cause I got OCD by the buttons not being on the same line
 - What I kept, changed or rejected, and why: Changed the CSS abit
 - One thing the AI got wrong and how I fixed it: - 
+
+## Week 4
+- Tool(s): Gemini/Deepseek
+- What I asked for: Debugging the today's special scroll button when clicked
+- What I kept, changed or rejected, and why: Add DOM id attributes at MenuList
+- One thing the AI got wrong and how I fixed it: - 

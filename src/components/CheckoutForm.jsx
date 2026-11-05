@@ -1,23 +1,23 @@
-// src/components/CheckoutForm.jsx
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
+import { useCart } from '../hooks/useCart'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
 function validate(values) {
   const errors = {}
-  if (values.name.trim().length < 3) {
-    errors.name = 'Enter your name (at least 3 characters).'
-  }
-  if (!values.mahallah) {
-    errors.mahallah = 'Choose your mahallah.'
-  }
+  if (values.name.trim().length < 3) errors.name = 'Enter your name (at least 3 characters).'
+  if (!values.mahallah) errors.mahallah = 'Choose your mahallah.'
   if (!values.pickupTime || values.pickupTime < '07:00' || values.pickupTime > '22:00') {
     errors.pickupTime = 'Choose a pickup time between 07:00 and 22:00.'
   }
   return errors
 }
 
-function CheckoutForm({ onPlaceOrder }) {
+export default function CheckoutForm() {
+  const navigate = useNavigate()
+  const { placeOrder } = useCart()
+  
   const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
@@ -31,9 +31,9 @@ function CheckoutForm({ onPlaceOrder }) {
     const found = validate(values)
     setErrors(found)
     
-    // If found has no keys, the form is valid
     if (Object.keys(found).length === 0) {
-      onPlaceOrder(values)
+      placeOrder(values)
+      navigate('/orders')
     }
   }
 
@@ -62,5 +62,3 @@ function CheckoutForm({ onPlaceOrder }) {
     </form>
   )
 }
-
-export default CheckoutForm

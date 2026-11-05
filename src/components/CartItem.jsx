@@ -1,6 +1,9 @@
-// src/components/CartItem.jsx
-function CartItem({ line, onChangeQty, onRemove }) {
+import { useCart } from '../hooks/useCart'
+
+export default function CartItem({ line }) {
+  const { changeQty, removeFromCart } = useCart()
   const { item, qty } = line
+
   return (
     <li className="cart-line">
       <div>
@@ -9,24 +12,16 @@ function CartItem({ line, onChangeQty, onRemove }) {
       </div>
 
       <div className="qty">
-        <button type="button" onClick={() => onChangeQty(item.id, -1)}>-</button>
+        <button type="button" onClick={() => changeQty(item.id, qty - 1)}>-</button>
         <span>{qty}</span>
-        <button type="button" onClick={() => onChangeQty(item.id, 1)}>+</button>
+        <button type="button" onClick={() => changeQty(item.id, qty + 1)}>+</button>
       </div>
 
-      <p className="line-total" style={{ margin: 0 }}>
-        RM {(item.price * qty).toFixed(2)}
-      </p>
-
-      <button
-        type="button"
-        className="link danger"
-        onClick={() => onRemove(item.id)}
-      >
+      <p className="line-total" style={{ margin: 0 }}>RM {(item.price * qty).toFixed(2)}</p>
+      
+      <button type="button" className="link danger" onClick={() => removeFromCart(item.id)}>
         Remove
       </button>
     </li>
   )
 }
-
-export default CartItem
