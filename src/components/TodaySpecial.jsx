@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
 
-function getTimeLeft() {
-  const now = new Date()
-  const endOfDay = new Date()
-  endOfDay.setHours(23, 59, 59, 999)
-  const diff = Math.max(0, endOfDay - now)
+function formatTimeLeft(endTimestamp) {
+  const endMs = endTimestamp?.toMillis ? endTimestamp.toMillis() : null
+  if (!endMs) return null
+
+  const diff = Math.max(0, endMs - Date.now())
+  if (diff === 0) return 'Ended'
 
   const hours = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0')
   const minutes = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0')
@@ -17,15 +18,13 @@ function getTimeLeft() {
 export default function TodaySpecial({ specials }) {
   const { user } = useAuth()
   const location = useLocation()
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft)
+  const [, setTick] = useState(0)
 
   useEffect(() => {
-    if (!user) return
-    const timer = setInterval(() => {
-      setTimeLeft(getTimeLeft())
-    }, 1000)
+    if (!user || specials.length === 0) return
+    const timer = setInterval(() => setTick((t) => t + 1), 1000)
     return () => clearInterval(timer)
-  }, [user])
+  }, [user, specials.length])
 
   if (specials.length === 0) return null
 
@@ -45,6 +44,8 @@ export default function TodaySpecial({ specials }) {
   }
 
   const displayName = user.displayName || user.email
+  const firstEndsAt = specials.find((s) => s.specialEndsAt)?.specialEndsAt
+  const timeLeft = formatTimeLeft(firstEndsAt)
 
   return (
     <section style={{ marginBottom: '2rem' }}>
@@ -52,7 +53,11 @@ export default function TodaySpecial({ specials }) {
         <h2 className="section-title" style={{ margin: 0 }}>
           🔥 Today&apos;s special for {displayName}
         </h2>
-        <span className="tag">Ends in {timeLeft}</span>
+        {timeLeft && (
+          <span className="tag">
+            {timeLeft === 'Ended' ? 'Offer ended' : `Ends in ${timeLeft}`}
+          </span>
+        )}
       </div>
       <div className="grid">
         {specials.map((special) => (

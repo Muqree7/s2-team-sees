@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
-import { useCart } from '../hooks/useCart'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
@@ -14,26 +12,28 @@ function validate(values) {
   return errors
 }
 
-export default function CheckoutForm() {
-  const navigate = useNavigate()
-  const { placeOrder } = useCart()
-  
-  const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+export default function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+  const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
+  const [submitting, setSubmitting] = useState(false)
 
   function handleChange(event) {
     const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const found = validate(values)
     setErrors(found)
-    
+
     if (Object.keys(found).length === 0) {
-      placeOrder(values)
-      navigate('/orders')
+      setSubmitting(true)
+      try {
+        await onPlaceOrder(values)
+      } finally {
+        setSubmitting(false)
+      }
     }
   }
 
@@ -58,7 +58,9 @@ export default function CheckoutForm() {
       <input type="time" id="pickupTime" name="pickupTime" value={values.pickupTime} onChange={handleChange} />
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
-      <button type="submit" className="btn">Place order</button>
+      <button type="submit" className="btn" disabled={submitting}>
+        {submitting ? 'Placing order...' : 'Place order'}
+      </button>
     </form>
   )
 }

@@ -12,7 +12,9 @@
         "description": "Hot yet mild",
         "price": 7.5,
         "category": "Rice",
-        "popular": true
+        "popular": true,
+        "special": true,
+        "specialEndsAt": "2026-11-24T22:00:00+08:00"
       },
       {
         "id": "2417645-m2",
@@ -28,7 +30,9 @@
         "description": "Famous Coffee in town!",
         "price": 2.5,
         "category": "Drinks",
-        "popular": true
+        "popular": true,
+        "special": true,
+        "specialEndsAt": "2026-11-24T22:00:00+08:00"
       },
       {
         "id": "2417645-m4",
@@ -36,7 +40,9 @@
         "description": "Signature fried rice with fried egg",
         "price": 8.0,
         "category": "Rice",
-        "popular": true
+        "popular": true,
+        "special": true,
+        "specialEndsAt": "2026-11-24T22:00:00+08:00"
       },
       {
         "id": "2417645-m5",
@@ -72,7 +78,7 @@
       }
     ]
   },
-    {
+  {
     "id": "2413411-the-view",
     "name": "The View",
     "location": "Taman Dagang, Ampang, Selangor",
@@ -234,7 +240,4 @@
       }
     ]
   }
-  
-
-  
 ]

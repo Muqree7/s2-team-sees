@@ -1,17 +1,14 @@
-import { useParams, useLocation } from 'react-router'
+import { Link, useParams, useLocation } from 'react-router'
 import { useEffect } from 'react'
-import { useVendors } from '../hooks/useVendors'
-import MenuList from '../components/MenuList'
-import VendorCard from '../components/VendorCard'
-import TodaySpecial from '../components/TodaySpecial'
-import { Loading, ErrorMessage } from '../components/Status'
+import { useVendor } from '../hooks/useVendor.js'
+import MenuList from '../components/MenuList.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 export default function VendorPage() {
   const { id } = useParams()
   const location = useLocation()
-  const { vendors, loading, error, reload } = useVendors()
+  const { vendor, menu, loading, error } = useVendor(id)
 
-  // Scroll to the specific item if there is a #hash in the URL
   useEffect(() => {
     if (!loading && location.hash) {
       const elementId = location.hash.replace('#', '')
@@ -26,43 +23,17 @@ export default function VendorPage() {
   }, [loading, location.hash, location.key])
 
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+  if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
 
-  const vendor = vendors.find((v) => String(v.id) === id)
-  if (!vendor) return <div className="card"><h2>Vendor not found</h2></div>
-
-  const specials = vendors
-    .flatMap((v) =>
-      v.menu
-        .filter((item) => item.popular)
-        .map((item) => ({ ...item, vendorId: v.id, vendorName: v.name }))
-    )
-    .slice(0, 3)
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
 
   return (
-    <>
-      {/* 1. Today's Specials with countdown & auth check */}
-      <TodaySpecial specials={specials} />
-
-      {/* 2. Choose a vendor grid */}
-      <section>
-        <h2 className="section-title">Choose a vendor</h2>
-        <div className="grid">
-          {vendors.map((v) => (
-            <VendorCard
-              key={v.id}
-              vendor={v}
-              isSelected={String(v.id) === id}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* 3. Menu for the selected vendor */}
-      <section style={{ marginTop: '2rem' }}>
-        <h2 className="section-title">Menu: {vendor.name}</h2>
-        <MenuList items={vendor.menu} />
-      </section>
-    </>
+    <section>
+      <p><Link to="/">← All vendors</Link></p>
+      <h2 className="section-title">{vendor.name}</h2>
+      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <MenuList items={items} />
+    </section>
   )
 }

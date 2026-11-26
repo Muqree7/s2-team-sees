@@ -23,3 +23,15 @@ None
 - What I asked for: Debugging the today's special scroll button when clicked
 - What I kept, changed or rejected, and why: Add DOM id attributes at MenuList
 - One thing the AI got wrong and how I fixed it: - 
+
+## Week 5
+- Tool(s): Gemini/Deepseek
+- What I asked for: Troubled with connecting to database and doing the special task (5 - daily special countdown)
+- What I kept, changed or rejected, and why: I forgot that we need the API key and my countdown was not showing up
+- One thing the AI got wrong and how I fixed it: - 
+
+## Week 6
+- Tool(s): Gemini/Deepseek
+- What I asked for: Need help with the special countdown
+- What I kept, changed or rejected, and why: Need to add special: true in the firestore database
+- One thing the AI got wrong and how I fixed it: - 
