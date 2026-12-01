@@ -26,7 +26,11 @@ export default function VendorPage() {
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
 
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
+  const items = menu.map((item) => ({
+  ...item,
+  vendorName: vendor.name,
+  vendorOwnerUid: vendor.ownerUid ?? null,
+}))
 
   return (
     <section>

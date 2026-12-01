@@ -35,3 +35,9 @@ None
 - What I asked for: Need help with the special countdown
 - What I kept, changed or rejected, and why: Need to add special: true in the firestore database
 - One thing the AI got wrong and how I fixed it: - 
+
+## Week 7
+- Tool(s): Gemini
+- What I asked for: Need help with the ruling as everyone has accessed
+- What I kept, changed or rejected, and why: I kept the changes and removed the wrong argumenent used
+- One thing the AI got wrong and how I fixed it: - 
