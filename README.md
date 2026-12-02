@@ -1,10 +1,6 @@
-# 2413411 AMRUL MUQREE BIN AMIRYAZAN
-Shop Name: The View
-Location: Taman Dagang, Ampang, Selangor
-
-# 2415665 MUHAMMAD AFIQ BIN ROSLI
-Shop Name: Panda
-Location: Mahallah Siddiq, Gombak
-
-## Live
-https://campuseats-2417645.web.app/
+# s2-team-sees · Section 2 · Group 11
+Live: ...
+| Matric | Role | Shop | Feature | Branch | Folder |
+|---|---|---|---|---|---|
+| 2413411 | Setup lead | The View | Allergens and halal info | allergens-and-halal | src/features/allergens-and-halal |
+| 2417645 | Member | ... | Surplus | feature-surplus | src/features/surplus |
