@@ -4,3 +4,4 @@ Live: ...
 |---|---|---|---|---|---|
 | 2413411 | Setup lead | The View | Allergens and halal info | allergens-and-halal | src/features/allergens-and-halal |
 | 2417645 | Member | ... | Surplus | feature-surplus | src/features/surplus |
+| 2415599 | Member | Kafe Mahallah Zubair | Opening hours and sold out | feature-opening-hours | src/features/opening-hours |

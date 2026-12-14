@@ -239,5 +239,25 @@
         "popular": false
       }
     ]
+  },
+
+    {
+    "id": "2415599-kafe-zubair",
+    "name": "Kafe Mahallah Zubair",
+    "location": "Mahallah Zubair, Block Kafe",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2415599-m1", "name": "Nasi Ayam Bangla", "description": "Murah dan sedap", "price": 5.0, "category": "Rice", "popular": true, "available": true },
+      { "id": "2415599-m2", "name": "Chicken Wrap Abangku", "description": "Kenyang dan sedap", "price": 6.0, "category": "Wraps", "popular": false, "available": true },
+      { "id": "2415599-m3", "name": "Shawarma Zubair", "description": "Viva shawarma delicioso", "price": 6.0, "category": "Wraps", "popular": true, "available": false },
+      { "id": "2415599-m4", "name": "Teh Tarik", "description": "Hot and frothy", "price": 2.5, "category": "Drinks", "popular": true, "available": true },
+      { "id": "2415599-m5", "name": "Milo Ais", "description": "Cold and chocolatey", "price": 3.0, "category": "Drinks", "popular": false, "available": true },
+      { "id": "2415599-m6", "name": "Mee Goreng Mamak", "description": "Spicy fried noodles", "price": 5.5, "category": "Rice", "popular": false, "available": true },
+      { "id": "2415599-m7", "name": "Nasi Lemak Biasa", "description": "Sambal, egg and anchovies", "price": 4.0, "category": "Rice", "popular": true, "available": true },
+      { "id": "2415599-m8", "name": "Sirap Bandung", "description": "Rose syrup with milk", "price": 2.5, "category": "Drinks", "popular": false, "available": true }
+    ]
   }
+
+
 ]
