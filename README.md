@@ -6,3 +6,4 @@ Live: ...
 | 2417645 | Member | ... | Surplus | feature-surplus | src/features/surplus |
 | 2415599 | Member | Kafe Mahallah Zubair | Opening hours and sold out | feature-opening-hours | src/features/opening-hours |
 | 2410589 | Member | Kedai Makan Pantai Timur | Favourites | feature-favourites | src/features/favourites |
+| 2415665 | Member | Panda | Rating and Review | rating-review | src/features/rating_review |
