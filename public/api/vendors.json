@@ -257,7 +257,20 @@
       { "id": "2415599-m7", "name": "Nasi Lemak Biasa", "description": "Sambal, egg and anchovies", "price": 4.0, "category": "Rice", "popular": true, "available": true },
       { "id": "2415599-m8", "name": "Sirap Bandung", "description": "Rose syrup with milk", "price": 2.5, "category": "Drinks", "popular": false, "available": true }
     ]
-  }
+  },
 
+     {
+    "id": "2410589-kpmt",
+    "name": "Kedai Makan Pantai Timur",
+    "location": "Mahallah Uthman, Block C",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2410589-m1", "name": "Ikan Patin Masak Lemak", "description": "Ikan Sangkar", "price": 8.5, "category": "Gravy", "popular": false, "available": true },
+      { "id": "2410589-m2", "name": "Fragrant Rice", "description": "White Rice", "price": 2.0, "category": "Rice", "popular": false, "available": true },
+      { "id": "2410589-m3", "name": "Sky Juice", "description": "Coway", "price": 0.5, "category": "Drinks", "popular": false, "available": true },
+      { "id": "2410589-m4", "name": "Coconut Shake", "description": "Fresh Coconut, blended everyday", "price": 4.5, "category": "Drinks", "popular": false, "available": false }
+    ]
+  }
 
 ]
