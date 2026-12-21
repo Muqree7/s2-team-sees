@@ -1,64 +1,126 @@
+
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
-    function userDoc() { return /databases/$(database)/documents/users/$(request.auth.uid); }
-    function isAdmin() { return signedIn() && exists(userDoc()) && get(userDoc()).data.role == 'admin'; }
-    function vendorOwner(vendorId) {
-      return get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid;
+
+    function signedIn() {
+      return request.auth != null;
     }
 
+    function isUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(userDoc())
+        && get(userDoc()).data.role == 'admin';
+    }
+
+    function vendorOwner(vendorId) {
+      return get(
+        /databases/$(database)/documents/vendors/$(vendorId)
+      ).data.ownerUid;
+    }
+
+    // USER PROFILES
     match /users/{uid} {
       allow read: if isUser(uid) || isAdmin();
-      allow create: if isUser(uid) && request.resource.data.role == 'student';
-      allow update: if isAdmin() || (isUser(uid) && request.resource.data.role == resource.data.role);
+
+      // All new accounts start as vendors.
+      allow create: if isUser(uid)
+        && request.resource.data.role == 'vendor';
+
+      // Users cannot change their own role.
+      allow update: if isAdmin()
+        || (
+          isUser(uid)
+          && request.resource.data.role == resource.data.role
+        );
+
       allow delete: if isAdmin();
     }
 
+    // VENDORS / SHOPS
     match /vendors/{vendorId} {
-      allow read: if resource.data.approved == true || isAdmin()
-        || (signedIn() && resource.data.ownerUid == request.auth.uid);
-      allow create: if isAdmin() || (signedIn() && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.approved == false);
-      allow update: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid
-        && request.resource.data.approved == resource.data.approved
-        && request.resource.data.ownerUid == resource.data.ownerUid);
+
+      allow read: if resource.data.approved == true
+        || isAdmin()
+        || (
+          signedIn()
+          && resource.data.ownerUid == request.auth.uid
+        );
+
+      allow create: if isAdmin()
+        || (
+          signedIn()
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.approved == false
+        );
+
+      allow update: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.ownerUid == request.auth.uid
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.approved == resource.data.approved
+        );
+
       allow delete: if isAdmin();
 
+      // MENU ITEMS
       match /menu/{itemId} {
         allow read: if true;
-        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+
+        allow write: if isAdmin()
+          || (
+            signedIn()
+            && vendorOwner(vendorId) == request.auth.uid
+          );
       }
     }
 
-    // Required for collectionGroup(db, 'menu') query in subscribeToSpecials
+    // COLLECTION GROUP MENU QUERIES
     match /{path=**}/menu/{itemId} {
       allow read: if true;
     }
 
+    // ORDERS
     match /orders/{orderId} {
-      allow read: if signedIn() && (resource.data.studentUid == request.auth.uid
-        || resource.data.vendorOwnerUid == request.auth.uid || isAdmin());
 
-      // TODO 4: student creates own order with status 'Received' and matching vendorOwnerUid
+      allow read: if signedIn()
+        && (
+          resource.data.studentUid == request.auth.uid
+          || resource.data.vendorOwnerUid == request.auth.uid
+          || isAdmin()
+        );
+
+      // Students create their own orders.
       allow create: if signedIn()
         && request.resource.data.studentUid == request.auth.uid
         && request.resource.data.status == 'Received'
-        && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
+        && request.resource.data.vendorOwnerUid
+          == vendorOwner(request.resource.data.vendorId);
 
-      // TODO 5: vendor updates only status
+      // Vendors can update order status only.
       allow update: if signedIn()
         && resource.data.vendorOwnerUid == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['status']);
 
-      // TODO 6: student updates only pickupTime while status is 'Received'
+      // Students can update pickup time only.
       allow update: if signedIn()
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickupTime']);
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['pickupTime']);
 
-      // TODO 6: student deletes own order only while status is 'Received'
+      // Students can delete their own received orders.
       allow delete: if signedIn()
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
