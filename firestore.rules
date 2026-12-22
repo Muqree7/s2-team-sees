@@ -90,6 +90,15 @@ service cloud.firestore {
       allow read: if true;
     }
 
+    // ── Favourites · owner 2410589 ──
+    // Each user can read and write only their own list.
+    match /favourites/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && request.resource.data.keys().hasOnly(['items'])
+        && request.resource.data.items is list;
+    }
+
     // ORDERS
     match /orders/{orderId} {
 
