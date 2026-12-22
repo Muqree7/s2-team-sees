@@ -15,12 +15,15 @@ import DashboardPage from './pages/DashboardPage'
 import AdminPage from './pages/AdminPage'
 import NotFoundPage from './pages/NotFoundPage'
 import SeedPage from './pages/SeedPage'
+import { FavouritesProvider } from './features/favourites/context/FavouritesProvider'
+import FavouritesPage from './features/favourites/pages/FavouritesPage'
 
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
+          <FavouritesProvider>
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<HomePage />} />
@@ -31,6 +34,7 @@ export default function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="favourites" element={<FavouritesPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
 
@@ -51,6 +55,7 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
+          </FavouritesProvider>
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>
