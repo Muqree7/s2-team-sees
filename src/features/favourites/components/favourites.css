@@ -1,0 +1,18 @@
+/* Feature: Favourites */
+/* Owner: 2410589 */
+.fav-btn {
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fav-btn:hover { border-color: #b3261e; }
+.fav-btn.saved { border-color: #b3261e; background: #fdecea; color: #b3261e; }
+.fav-btn:disabled { opacity: 0.5; cursor: wait; }
