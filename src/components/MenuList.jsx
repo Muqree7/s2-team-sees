@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useCart } from '../hooks/useCart'
 import FavouriteButton from '../features/favourites/components/FavouriteButton'
 
-export default function MenuList({ items = [] }) {
+export default function MenuList({ items = [], open = true }) {
   const { addToCart } = useCart()
   const [showPopularOnly, setShowPopularOnly] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -74,8 +74,8 @@ export default function MenuList({ items = [] }) {
             <p>{item.description}</p>
             <p><strong>RM {item.price.toFixed(2)}</strong></p>
             <FavouriteButton item={item} />
-            <button className="btn" onClick={() => addToCart(item)}>
-              Add to cart
+            <button className="btn" disabled={!open || item.available === false} onClick={() => addToCart(item)}>
+              {item.available === false ? 'Sold out' : open ? 'Add to cart' : 'Shop closed'}
             </button>
           </div>
         ))}
