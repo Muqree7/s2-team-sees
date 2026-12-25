@@ -46,6 +46,19 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Feature: opening-hours · owner 2415599
+    function shopOwner(shopId) {
+      return signedIn() && vendorOwner(shopId) == request.auth.uid;
+    }
+
+    function validHours(shopId) {
+      let next = request.resource.data;
+      return !next.diff(resource.data).affectedKeys().hasAny(['openHours','isOpen','shopId'])
+        || (shopOwner(shopId) && next.shopId == shopId && next.isOpen is bool
+          && next.openHours is string
+          && next.openHours.matches('^([01][0-9]|2[0-3]):[0-5][0-9] - ([01][0-9]|2[0-3]):[0-5][0-9]$'));
+    }
+
     // VENDORS / SHOPS
     match /vendors/{vendorId} {
 
@@ -63,13 +76,13 @@ service cloud.firestore {
           && request.resource.data.approved == false
         );
 
-      allow update: if isAdmin()
+      allow update: if validHours(vendorId) && (isAdmin()
         || (
           signedIn()
           && resource.data.ownerUid == request.auth.uid
           && request.resource.data.ownerUid == resource.data.ownerUid
           && request.resource.data.approved == resource.data.approved
-        );
+        ));
 
       allow delete: if isAdmin();
 
@@ -77,11 +90,12 @@ service cloud.firestore {
       match /menu/{itemId} {
         allow read: if true;
 
-        allow write: if isAdmin()
-          || (
-            signedIn()
-            && vendorOwner(vendorId) == request.auth.uid
-          );
+        // Feature: opening-hours · owner 2415599
+        allow create, delete: if isAdmin() || shopOwner(vendorId);
+        allow update: if (isAdmin() || shopOwner(vendorId))
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['available', 'shopId'])
+            || (shopOwner(vendorId) && request.resource.data.shopId == vendorId
+              && request.resource.data.available is bool));
       }
     }
 

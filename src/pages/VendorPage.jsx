@@ -1,3 +1,4 @@
+import { useOpen } from '../features/opening-hours/useOpen.js'
 import { Link, useParams, useLocation } from 'react-router'
 import { useEffect } from 'react'
 import { useVendor } from '../hooks/useVendor.js'
@@ -8,6 +9,7 @@ export default function VendorPage() {
   const { id } = useParams()
   const location = useLocation()
   const { vendor, menu, loading, error } = useVendor(id)
+  const open = useOpen(vendor)
 
   useEffect(() => {
     if (!loading && location.hash) {
@@ -37,7 +39,8 @@ export default function VendorPage() {
       <p><Link to="/">← All vendors</Link></p>
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
-      <MenuList items={items} />
+      <p className={open ? 'status open' : 'status closed'}>{open ? 'Open now' : 'Closed · ordering paused'}</p>
+      <MenuList items={items} open={open} />
     </section>
   )
 }

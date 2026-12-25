@@ -1,3 +1,4 @@
+import { orderBlock } from '../features/opening-hours/hours.js'
 import {
   collection,
   doc,
@@ -5,7 +6,7 @@ import {
   query,
   where,
   serverTimestamp,
-  writeBatch,
+  runTransaction,
   updateDoc,
   deleteDoc,
 } from 'firebase/firestore'
@@ -20,29 +21,43 @@ export async function placeOrders(user, cart, details) {
     byVendor.set(line.item.vendorId, [...lines, line])
   }
 
-  const batch = writeBatch(db)
-  for (const [vendorId, lines] of byVendor) {
-    const ref = doc(collection(db, 'orders'))
-    batch.set(ref, {
-      studentUid: user.uid,
-      studentName: details.name,
-      mahallah: details.mahallah,
-      pickupTime: details.pickupTime,
-      vendorId,
-      vendorName: lines[0].item.vendorName,
-      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
-      items: lines.map(({ item, qty }) => ({
-        itemId: item.id,
-        name: item.name,
-        price: item.price,
-        qty,
-      })),
-      total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
-      status: 'Received',
-      createdAt: serverTimestamp(),
-    })
-  }
-  await batch.commit()
+  if (!navigator.onLine) throw new Error('Reconnect before ordering.')
+  await runTransaction(db, async transaction => {
+    // Finish every read before writing any order. Retry if stock changes.
+    const shops = new Map()
+    for (const [vendorId, lines] of byVendor) {
+      const ref = doc(db, 'vendors', vendorId)
+      const shop = (await transaction.get(ref)).data()
+      if (!shop?.approved) throw new Error('Shop unavailable.')
+      shops.set(vendorId, shop)
+      for (const { item } of lines) {
+        const current = (await transaction.get(doc(ref, 'menu', item.id))).data()
+        const reason = orderBlock(shop, current)
+        if (reason) throw new Error(item.name + ': ' + reason)
+      }
+    }
+    for (const [vendorId, lines] of byVendor) {
+      const ref = doc(collection(db, 'orders'))
+      transaction.set(ref, {
+        studentUid: user.uid,
+        studentName: details.name,
+        mahallah: details.mahallah,
+        pickupTime: details.pickupTime,
+        vendorId,
+        vendorName: lines[0].item.vendorName,
+        vendorOwnerUid: shops.get(vendorId).ownerUid ?? null,
+        items: lines.map(({ item, qty }) => ({
+          itemId: item.id,
+          name: item.name,
+          price: item.price,
+          qty,
+        })),
+        total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
+        status: 'Received',
+        createdAt: serverTimestamp(),
+      })
+    }
+  })
 }
 
 export function subscribeToMyOrders(uid, onData, onError) {
