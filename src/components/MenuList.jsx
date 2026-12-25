@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useCart } from '../hooks/useCart'
+import FavouriteButton from '../features/favourites/components/FavouriteButton'
 
 export default function MenuList({ items = [] }) {
   const { addToCart } = useCart()
@@ -72,6 +73,7 @@ export default function MenuList({ items = [] }) {
             </div>
             <p>{item.description}</p>
             <p><strong>RM {item.price.toFixed(2)}</strong></p>
+            <FavouriteButton item={item} />
             <button className="btn" onClick={() => addToCart(item)}>
               Add to cart
             </button>
