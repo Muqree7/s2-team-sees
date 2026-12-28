@@ -17,6 +17,7 @@ function defaultEndInput() {
 }
 
 export default function MenuManager({ vendorId }) {
+  const [stockError, setStockError] = useState('')
   const { data: menu } = useSubscription(subscribeToMenu, [vendorId], [])
   const [values, setValues] = useState(EMPTY)
   const [endTimes, setEndTimes] = useState({})
@@ -90,9 +91,14 @@ export default function MenuManager({ vendorId }) {
                 <input
                   type="checkbox"
                   checked={item.available ?? true}
-                  onChange={(e) => setItemAvailable(vendorId, item.id, e.target.checked)}
+                  onChange={async (e) => {
+                    setStockError('')
+                    if (!navigator.onLine) return setStockError('Reconnect to update stock.')
+                    try { await setItemAvailable(vendorId, item.id, e.target.checked) }
+                    catch { setStockError('Could not update stock. Check your shop permissions.') }
+                  }}
                 />{' '}
-                Available
+                            {item.available === false ? 'Sold out · tick to restock' : 'Available'}
               </label>
 
               <button
@@ -107,6 +113,7 @@ export default function MenuManager({ vendorId }) {
         })}
       </ul>
 
+      {stockError && <p role="alert">{stockError}</p>}
       <form className="card form" onSubmit={handleAdd}>
         <h3>Add an item</h3>
         {['name', 'description', 'price', 'category', 'photoUrl'].map((f) => (

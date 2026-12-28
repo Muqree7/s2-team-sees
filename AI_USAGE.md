@@ -16,28 +16,30 @@ None
 - Tool(s): Gemini
 - What I asked for: Fixing the CSS cause I got OCD by the buttons not being on the same line
 - What I kept, changed or rejected, and why: Changed the CSS abit
-- One thing the AI got wrong and how I fixed it: - 
+- One thing the AI got wrong and how I fixed it: -
 
 ## Week 4
 - Tool(s): Gemini/Deepseek
 - What I asked for: Debugging the today's special scroll button when clicked
 - What I kept, changed or rejected, and why: Add DOM id attributes at MenuList
-- One thing the AI got wrong and how I fixed it: - 
+- One thing the AI got wrong and how I fixed it: -
 
 ## Week 5
 - Tool(s): Gemini/Deepseek
 - What I asked for: Troubled with connecting to database and doing the special task (5 - daily special countdown)
 - What I kept, changed or rejected, and why: I forgot that we need the API key and my countdown was not showing up
-- One thing the AI got wrong and how I fixed it: - 
+- One thing the AI got wrong and how I fixed it: -
 
 ## Week 6
 - Tool(s): Gemini/Deepseek
 - What I asked for: Need help with the special countdown
 - What I kept, changed or rejected, and why: Need to add special: true in the firestore database
-- One thing the AI got wrong and how I fixed it: - 
+- One thing the AI got wrong and how I fixed it: -
 
 ## Week 7
 - Tool(s): Gemini
 - What I asked for: Need help with the ruling as everyone has accessed
 - What I kept, changed or rejected, and why: I kept the changes and removed the wrong argumenent used
-- One thing the AI got wrong and how I fixed it: - 
+- One thing the AI got wrong and how I fixed it: -
+## 2415599 · Week 12 · 24 Dec 2026
+Asked Codex to implement opening hours and sold-out support. AI drafted the dashboard, Malaysia-time logic, stock and checkout checks, Firestore rules, offline view and tests. Automated checks passed for Malaysia time, stock, offline reloads and Firestore emulator permissions. Personal review and live testing remain pending.

@@ -1,7 +1,8 @@
+import HoursForm from '../features/opening-hours/HoursForm.jsx'
 import { Link } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { useSubscription } from '../hooks/useSubscription.js'
-import { subscribeToMyVendor, setVendorOpen } from '../services/vendors.js'
+import { subscribeToMyVendor } from '../services/vendors.js'
 import VendorOrders from '../components/VendorOrders.jsx'
 import MenuManager from '../components/MenuManager.jsx'
 import { Loading } from '../components/Status.jsx'
@@ -21,17 +22,8 @@ export default function DashboardPage() {
 
   return (
     <section>
-      <div className="row">
-        <h2 className="section-title">{vendor.name} dashboard</h2>
-        <label>
-          <input
-            type="checkbox"
-            checked={vendor.isOpen}
-            onChange={(e) => setVendorOpen(vendor.id, e.target.checked)}
-          />{' '}
-          Open now
-        </label>
-      </div>
+      <h2 className="section-title">{vendor.name} dashboard</h2>
+      <HoursForm key={vendor.id} vendor={vendor} />
       <VendorOrders ownerUid={user.uid} />
       <MenuManager vendorId={vendor.id} />
     </section>

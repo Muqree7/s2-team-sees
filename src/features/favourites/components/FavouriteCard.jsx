@@ -1,5 +1,6 @@
 // Feature: Favourites
 // Owner: 2410589
+import { useOpen } from '../../opening-hours/useOpen.js'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useCart } from '../../../hooks/useCart.js'
@@ -8,6 +9,7 @@ import { subscribeToMenuItem } from '../services/favouritesService.js'
 
 // Reads the menu item live, so price and availability are always current.
 export default function FavouriteCard({ vendorId, itemId, vendor }) {
+  const open = useOpen(vendor)
   const { addToCart } = useCart()
   const [item, setItem] = useState(undefined) // undefined = loading, null = deleted
   const [error, setError] = useState(null)
@@ -44,12 +46,12 @@ export default function FavouriteCard({ vendorId, itemId, vendor }) {
       <button
         type="button"
         className="btn"
-        disabled={!item.available}
+        disabled={!open || item.available === false}
         onClick={() =>
           addToCart({ ...item, vendorName: vendor.name, vendorOwnerUid: vendor.ownerUid ?? null })
         }
       >
-        {item.available ? 'Add to cart' : 'Sold out'}
+        {item.available === false ? 'Sold out' : open ? 'Add to cart' : 'Shop closed'}
       </button>
     </div>
   )
