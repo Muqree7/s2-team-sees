@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useCart } from '../hooks/useCart'
 import FavouriteButton from '../features/favourites/components/FavouriteButton'
+import DietaryInfoDisplay from '../features/allergens-and-halal/DietaryInfoDisplay.jsx'
 
 export default function MenuList({ items = [], open = true }) {
   const { addToCart } = useCart()
@@ -72,6 +73,9 @@ export default function MenuList({ items = [], open = true }) {
               )}
             </div>
             <p>{item.description}</p>
+            <p><strong>RM {item.price.toFixed(2)}</strong></p>
+            <p>{item.description}</p>
+            <DietaryInfoDisplay item={item} />
             <p><strong>RM {item.price.toFixed(2)}</strong></p>
             <FavouriteButton item={item} />
             <button className="btn" disabled={!open || item.available === false} onClick={() => addToCart(item)}>

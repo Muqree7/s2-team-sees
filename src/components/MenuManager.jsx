@@ -7,6 +7,7 @@ import {
   deleteMenuItem,
   setItemSpecial,
 } from '../services/vendors.js'
+import DietaryInfo from '../features/allergens-and-halal/DietaryInfo.jsx'
 
 const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '' }
 
@@ -62,6 +63,10 @@ export default function MenuManager({ vendorId }) {
                 <p className="cart-name">
                   {item.name} · RM {Number(item.price).toFixed(2)}
                 </p>
+                <DietaryInfo
+                  item={item}
+                  vendorId={vendorId}
+                />
                 <div style={{ marginTop: '0.4rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
                   <label>
                     <input
