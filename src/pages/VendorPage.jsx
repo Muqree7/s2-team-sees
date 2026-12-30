@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import VendorReviews from '../features/rating-review/VendorReview.jsx'
 
 export default function VendorPage() {
   const { id } = useParams()
@@ -41,6 +42,7 @@ export default function VendorPage() {
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <p className={open ? 'status open' : 'status closed'}>{open ? 'Open now' : 'Closed · ordering paused'}</p>
       <MenuList items={items} open={open} />
+      <VendorReviews vendorId={id} />
     </section>
   )
 }

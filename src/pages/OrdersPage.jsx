@@ -1,17 +1,25 @@
 import { useMyOrders } from '../hooks/useMyOrders.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { useSubscription } from '../hooks/useSubscription.js'
 import OrderStatus from '../components/OrderStatus.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { subscribeToMyReviews } from '../features/rating-review/reviews.js'
+import ReviewForm from '../features/rating-review/ReviewForm.jsx'
 
 export default function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
+  const { user } = useAuth()
+  const { data: myReviews } = useSubscription(
+    subscribeToMyReviews,
+    [user?.uid],
+    [],
+  )
+  const reviewedIds = new Set((myReviews || []).map((r) => r.id))
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
-
-  if (orders.length === 0) {
-    return <p className="muted">No orders yet. Go place one!</p>
-  }
+  if (orders.length === 0) return <p className="muted">No orders yet. Go place one!</p>
 
   return (
     <div>
@@ -35,6 +43,14 @@ export default function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+
+            {order.status === 'Collected' && (
+              reviewedIds.has(order.id) ? (
+                <p className="muted">Reviewed ✓</p>
+              ) : (
+                <ReviewForm order={order} />
+              )
+            )}
           </li>
         ))}
       </ul>
