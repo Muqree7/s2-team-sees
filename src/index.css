@@ -211,3 +211,9 @@ a.card:hover { border-color: var(--green-light); }
 .error { border-left: 4px solid #b3261e; }
 
 .order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6em; } .order-actions input { width: auto; }
+
+.review-form { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.stars { display: flex; gap: 0.2rem; }
+.star { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #cbd2d9; }
+.star.active { color: #f5a623; }
+.review-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }

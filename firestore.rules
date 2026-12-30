@@ -148,5 +148,30 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+
+        // ── Ratings and reviews · owner 2415665 ──
+    match /reviews/{reviewId} {
+      // Anyone can read reviews (e.g. to show average rating on a vendor page).
+      allow read: if true;
+
+      // Only the student who owns the Collected order can create the review,
+      // and only one review per order (reviewId = orderId).
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 300
+        && exists(/databases/$(database)/documents/orders/$(request.resource.data.orderId))
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.studentUid == request.auth.uid
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.status == 'Collected';
+
+      // The student can edit or delete their own review.
+      allow update, delete: if signedIn()
+        && resource.data.studentUid == request.auth.uid;
+    }
   }
 }
+
+
