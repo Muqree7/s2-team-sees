@@ -6,6 +6,7 @@ import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { subscribeToMyReviews } from '../features/rating-review/reviews.js'
 import ReviewForm from '../features/rating-review/ReviewForm.jsx'
+import ReorderButton from '../features/easy-ordering/ReorderButton.jsx'
 
 export default function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
@@ -43,6 +44,7 @@ export default function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+            <ReorderButton order={order} />
 
             {order.status === 'Collected' && (
               reviewedIds.has(order.id) ? (
