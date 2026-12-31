@@ -22,6 +22,7 @@ export default function Header() {
         {role === 'student' && <NavLink to="/become-vendor">Sell food</NavLink>}
         <NavLink to="/favourites">Favourites</NavLink>
         <NavLink to="/orders">Orders</NavLink>
+        <NavLink to="/settings">Accessibility</NavLink>
         <NavLink to="/cart" className="cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
