@@ -1,5 +1,5 @@
 # s2-team-sees · Section 2 · Group 11
-Live: ...
+Live: https://s2-team-sees.web.app
 | Matric | Role | Shop | Feature | Branch | Folder |
 |---|---|---|---|---|---|
 | 2413411 | Setup lead | The View | Allergens and halal info | allergens-and-halal | src/features/allergens-and-halal |
