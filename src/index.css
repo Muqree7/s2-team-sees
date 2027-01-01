@@ -217,3 +217,12 @@ a.card:hover { border-color: var(--green-light); }
 .star { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #cbd2d9; }
 .star.active { color: #f5a623; }
 .review-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+
+.offline-banner {
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  background: #fff7e0;
+  color: #5c4300;
+  border-bottom: 1px solid #e0a800;
+  font-size: 0.9rem;
+}
