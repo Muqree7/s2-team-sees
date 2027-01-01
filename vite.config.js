@@ -50,6 +50,11 @@ export default defineConfig({
           },
           // Feature: easy-ordering (Leblanc) owner 2417645
           // Feature: opening-hours (Kafe Mahallah Zubair) owner 2415599
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname === '/data/opening-hours.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'opening-hours-data' },
+          },
           // Feature: favourites (Kedai Makan Pantai Timur) owner 2410589
           // Feature: rating-review (Panda) owner 2415665
           // App: menu photos (links to other sites) Setup lead 2413411

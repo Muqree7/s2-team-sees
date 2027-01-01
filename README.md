@@ -19,3 +19,5 @@ Live: https://s2-team-sees.web.app
 | Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
 | Allergens & halal data | allergens-data | StaleWhileRevalidate | 2413411 |
 | Allergens & halal screen | Firestore cache | Saved copy, offline notes | 2413411
+| Opening hours and sold out data | opening-hours-data | StaleWhileRevalidate for /data/opening-hours.json | 2415599 |
+| Opening hours and sold out screen | Firestore cache | Saved hours and availability, queued vendor edits with Waiting to send, online checkout only | 2415599 |

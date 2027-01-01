@@ -1,3 +1,6 @@
+import SyncNote from '../features/opening-hours/SyncNote.jsx'
+import { useHoursGuide } from '../features/opening-hours/useHoursGuide.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 import { useOpen } from '../features/opening-hours/useOpen.js'
 import { Link, useParams, useLocation } from 'react-router'
 import { useEffect } from 'react'
@@ -11,6 +14,8 @@ export default function VendorPage() {
   const location = useLocation()
   const { vendor, menu, loading, error } = useVendor(id)
   const open = useOpen(vendor)
+  const guide = useHoursGuide()
+  const online = useOnlineStatus()
 
   useEffect(() => {
     if (!loading && location.hash) {
@@ -26,6 +31,7 @@ export default function VendorPage() {
   }, [loading, location.hash, location.key])
 
   if (loading) return <Loading />
+  if (!online && (!vendor || error)) return <p>Visit this shop online first to save its hours and menu.</p>
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
 
@@ -41,6 +47,8 @@ export default function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <p className={open ? 'status open' : 'status closed'}>{open ? 'Open now' : 'Closed · ordering paused'}</p>
+      <SyncNote record={vendor} />
+      {guide.student && <p className="muted">{guide.student}</p>}
       <MenuList items={items} open={open} />
       <VendorReviews vendorId={id} />
     </section>

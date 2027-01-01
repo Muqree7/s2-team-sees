@@ -1,3 +1,4 @@
+import SyncNote from '../features/opening-hours/SyncNote.jsx'
 import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import {
@@ -96,15 +97,15 @@ export default function MenuManager({ vendorId }) {
                 <input
                   type="checkbox"
                   checked={item.available ?? true}
-                  onChange={async (e) => {
+                  onChange={(e) => {
                     setStockError('')
-                    if (!navigator.onLine) return setStockError('Reconnect to update stock.')
-                    try { await setItemAvailable(vendorId, item.id, e.target.checked) }
-                    catch { setStockError('Could not update stock. Check your shop permissions.') }
+                    setItemAvailable(vendorId, item.id, e.target.checked)
+                      .catch(() => setStockError('Could not update stock for ' + item.name + '. Check your shop permissions.'))
                   }}
                 />{' '}
-                            {item.available === false ? 'Sold out · tick to restock' : 'Available'}
+                {item.available === false ? 'Sold out · tick to restock' : 'Available'}
               </label>
+              <SyncNote record={item} />
 
               <button
                 type="button"

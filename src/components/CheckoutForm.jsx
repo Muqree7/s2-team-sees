@@ -1,3 +1,4 @@
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 import { useState } from 'react'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
@@ -13,6 +14,7 @@ function validate(values) {
 }
 
 export default function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+  const online = useOnlineStatus()
   const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
@@ -58,7 +60,8 @@ export default function CheckoutForm({ defaultName = '', onPlaceOrder }) {
       <input type="time" id="pickupTime" name="pickupTime" value={values.pickupTime} onChange={handleChange} />
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
-      <button type="submit" className="btn" disabled={submitting}>
+      {!online && <p role="status">Reconnect to check stock and place your order.</p>}
+      <button type="submit" className="btn" disabled={submitting || !online}>
         {submitting ? 'Placing order...' : 'Place order'}
       </button>
     </form>
