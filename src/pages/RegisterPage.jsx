@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 import { authErrorMessage } from '../authErrors.js'
 
 export default function RegisterPage() {
   const { register } = useAuth()
+  const online = useOnlineStatus()
   const navigate = useNavigate()
   const location = useLocation()
   const goTo = location.state?.from ?? '/'
@@ -18,6 +20,11 @@ export default function RegisterPage() {
   async function handleSubmit(event) {
     event.preventDefault()
     setError('')
+
+    if (!online) {
+      setError('You need a connection to register.')
+      return
+    }
 
     if (name.trim().length < 3) {
       setError('Enter your name (at least 3 characters).')
@@ -64,7 +71,8 @@ export default function RegisterPage() {
           required
         />
         {error && <p className="field-error" role="alert">{error}</p>}
-        <button type="submit" className="btn" disabled={busy}>
+        {!online && <p className="muted">You need a connection to register.</p>}
+        <button type="submit" className="btn" disabled={busy || !online}>
           {busy ? 'Creating...' : 'Register'}
         </button>
         <p className="muted">
