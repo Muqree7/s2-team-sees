@@ -1,5 +1,4 @@
-
-export default function DietaryInfoDisplay({ item }) {
+export default function DietaryInfoDisplay({ item, fromCache = false }) {
   const allergens = item.allergens || []
   const halalInfo = item.halalInfo || {}
 
@@ -13,6 +12,8 @@ export default function DietaryInfoDisplay({ item }) {
         fontSize: '0.9rem',
       }}
     >
+      {fromCache && <p className="cache-note">Saved copy from your last visit.</p>}
+
       <p>
         <strong>Allergens:</strong>{' '}
         {allergens.length > 0 ? allergens.join(', ') : 'None listed'}
@@ -44,6 +45,8 @@ export default function DietaryInfoDisplay({ item }) {
           Halal information verified
         </p>
       )}
+
+      {item.pending && <small className="pending-note">Waiting to send</small>}
     </div>
   )
 }

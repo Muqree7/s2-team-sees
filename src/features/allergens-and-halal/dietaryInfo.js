@@ -1,5 +1,4 @@
-
-import { doc, updateDoc } from 'firebase/firestore'
+import { collection, doc, onSnapshot, updateDoc } from 'firebase/firestore'
 import { db } from '../../firebase.js'
 
 export const ALLERGENS = [
@@ -30,12 +29,33 @@ export const DEFAULT_DIETARY_INFO = {
   },
 }
 
-export async function saveDietaryInfo(vendorId, itemId, dietaryInfo) {
+// B2 #1: Reads — listen to metadata too
+export function subscribeMenuDietary(vendorId, { setItems, setFromCache, setError }) {
+  const q = collection(db, 'vendors', vendorId, 'menu')
+  return onSnapshot(
+    q,
+    { includeMetadataChanges: true },
+    (snap) => {
+      setFromCache(snap.metadata.fromCache)
+      setItems(
+        snap.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+          pending: d.metadata.hasPendingWrites, // still waiting on this phone
+        }))
+      )
+    },
+    (err) => setError?.(err.code)
+  )
+}
+
+// B2 #2: Writes — don't wait, show "waiting to send"
+export function saveDietaryInfo(vendorId, itemId, dietaryInfo, onError) {
   const itemRef = doc(db, 'vendors', vendorId, 'menu', itemId)
 
-  await updateDoc(itemRef, {
+  updateDoc(itemRef, {
     allergens: dietaryInfo.allergens,
     allergenInfoVerified: dietaryInfo.allergenInfoVerified,
     halalInfo: dietaryInfo.halalInfo,
-  })
+  }).catch((err) => onError?.(err.code)) // e.g. rejected by the rules after syncing
 }
