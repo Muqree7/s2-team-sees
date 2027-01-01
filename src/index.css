@@ -226,3 +226,16 @@ a.card:hover { border-color: var(--green-light); }
   border-bottom: 1px solid #e0a800;
   font-size: 0.9rem;
 }
+
+.cache-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #5c4300;
+}
+
+.pending-note {
+  display: inline-block;
+  margin-left: 0.5rem;
+  color: #92400e;
+  font-weight: 600;
+}

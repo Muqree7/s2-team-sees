@@ -1,0 +1,18 @@
+{
+  "allergens": [
+    "Milk",
+    "Eggs",
+    "Peanuts",
+    "Tree nuts",
+    "Soy",
+    "Wheat",
+    "Fish",
+    "Shellfish",
+    "Sesame"
+  ],
+  "halalStatuses": [
+    { "value": "unverified", "label": "Not yet verified" },
+    { "value": "halal", "label": "Halal" },
+    { "value": "not_certified", "label": "Not certified" }
+  ]
+}

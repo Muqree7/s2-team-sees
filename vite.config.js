@@ -43,6 +43,11 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/__\//],
         runtimeCaching: [
           // Feature: allergens-and-halal (The View) owner 2413411
+          {
+            urlPattern: ({ url }) => url.pathname === '/data/allergens-and-halal.json',
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'allergens-data' },
+          },
           // Feature: easy-ordering (Leblanc) owner 2417645
           // Feature: opening-hours (Kafe Mahallah Zubair) owner 2415599
           // Feature: favourites (Kedai Makan Pantai Timur) owner 2410589
