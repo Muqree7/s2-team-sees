@@ -15,6 +15,16 @@ import {
 } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
+// Snapshot metadata stays local. Firestore owns persistence and write retries.
+function withSyncState(snapshot) {
+  return {
+    id: snapshot.id,
+    ...snapshot.data(),
+    fromCache: snapshot.metadata.fromCache,
+    pending: snapshot.metadata.hasPendingWrites,
+  }
+}
+
 const list = (s) => s.docs.map((d) => ({ id: d.id, ...d.data() }))
 
 export function subscribeToVendors(onData, onError) {
@@ -25,7 +35,8 @@ export function subscribeToVendors(onData, onError) {
 export function subscribeToVendor(vendorId, onData, onError) {
   return onSnapshot(
     doc(db, 'vendors', vendorId),
-    (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
+    { includeMetadataChanges: true },
+    (snap) => onData(snap.exists() ? withSyncState(snap) : null),
     onError,
   )
 }
@@ -33,15 +44,17 @@ export function subscribeToVendor(vendorId, onData, onError) {
 export function subscribeToMenu(vendorId, onData, onError) {
   return onSnapshot(
     collection(db, 'vendors', vendorId, 'menu'),
-    (snapshot) =>
-      onData(snapshot.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
+    { includeMetadataChanges: true },
+    (snapshot) => onData(snapshot.docs.map((d) => ({ vendorId, ...withSyncState(d) }))),
     onError,
   )
 }
 
 export function subscribeToMyVendor(uid, onData, onError) {
   const q = query(collection(db, 'vendors'), where('ownerUid', '==', uid))
-  return onSnapshot(q, (s) => onData(list(s)[0] ?? null), onError)
+  return onSnapshot(q, { includeMetadataChanges: true }, (s) => {
+    onData(s.empty ? null : withSyncState(s.docs[0]))
+  }, onError)
 }
 
 export function subscribeToPendingVendors(onData, onError) {

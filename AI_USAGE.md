@@ -43,3 +43,6 @@ None
 - One thing the AI got wrong and how I fixed it: -
 ## 2415599 · Week 12 · 24 Dec 2026
 Asked Codex to implement opening hours and sold-out support. AI drafted the dashboard, Malaysia-time logic, stock and checkout checks, Firestore rules, offline view and tests. Automated checks passed for Malaysia time, stock, offline reloads and Firestore emulator permissions. Personal review and live testing remain pending.
+
+## 2415599 · 1 Jan 2027 · PWA v1.1
+Asked Codex to integrate offline opening hours and sold-out controls with the group PWA and test the changes. It replaced the separate offline page with Firestore snapshot metadata and queued edits, added a Workbox route for help text, and prepared browser checks. Personal review and live verification are still pending.
